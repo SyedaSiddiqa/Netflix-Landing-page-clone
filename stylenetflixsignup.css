@@ -1,8 +1,8 @@
 * {
     margin: 0;
     padding: 0;
-     font-family: Helvetica,'Roboto', Arial, sans-serif;
-
+    box-sizing: border-box;
+    font-family: Helvetica, 'Roboto', Arial, sans-serif;
 }
 
 html, body {
@@ -14,79 +14,95 @@ body {
     min-height: 100vh;
     background-repeat: no-repeat;
 }
-.headernetflix{
-    color:rgb(229, 9, 20);
+
+.headernetflix {
+    color: rgb(229, 9, 20);
     padding-top: 20px;
     color: red;
-    font-size: 45px;
-    margin-left: 120px;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    margin-left: clamp(20px, 5vw, 120px);
 }
-header{
-    border:0.5px solid #403e3e;
-    height: 100px;
+
+header {
+    border: 0.5px solid #403e3e;
+    height: 80px;
+    display: flex;
+    align-items: center;
 }
-.content{
-  margin-top: 18px;
-  margin-left: 35%;
-  height: 40%;
-  width: 30%;
- 
- 
+
+.content {
+    margin: 18px auto 0;
+    width: 90%;
+    max-width: 400px;
+    padding: 0 16px;
 }
-h1{
-    color:white;
-    font-size: xx-large;
+
+h1 {
+    color: white;
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+    line-height: 1.3;
 }
-.orget{
-    color:gray;
-   padding-top: 10px;
+
+.orget {
+    color: gray;
+    padding-top: 10px;
+    font-size: clamp(0.85rem, 2vw, 1rem);
 }
-input{
+
+input {
     color: rgb(216, 208, 208);
     margin-top: 20px;
-   border-radius: 7px;
-  
-    width: 90%;
+    border-radius: 7px;
+    width: 100%;
     height: 45px;
-    background:transparent;
+    background: transparent;
     padding-left: 10px;
-    
+    border: 1px solid #555;
+    font-size: 1rem;
+    display: block;
 }
-button{
+
+button {
     border-radius: 7px;
     margin-top: 14px;
-    padding-top: 3px;
-    color:white;
+    color: white;
     background-color: red;
-     width: 90%;
+    width: 100%;
     height: 45px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    display: block;
 }
+
+button:hover {
+    background-color: #c40812;
+}
+
 .get-help {
-    width: 300px;
+    width: 100%;
     font-family: Arial, sans-serif;
+    margin-top: 10px;
 }
 
 details summary {
     cursor: pointer;
     padding: 10px;
-
     color: white;
     border-radius: 5px;
     list-style: none;
+    min-height: auto;
+    font-size: clamp(0.85rem, 2vw, 1rem);
 }
 
-
-
-
 details[open] summary {
-    
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
 }
 
 .options {
     font-size: small;
-   color: white;
+    color: white;
     padding: 10px;
     border-radius: 0 0 5px 5px;
 }
@@ -94,19 +110,68 @@ details[open] summary {
 .options a {
     display: block;
     color: #ccc;
-   
     padding: 6px 0;
+    text-decoration: none;
 }
 
 .options a:hover {
     color: white;
     text-decoration: underline;
 }
-.last{
-    color:gray;
-    font-size: smaller;
+
+.last {
+    color: gray;
+    font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+    margin-top: 16px;
+    line-height: 1.5;
 }
-#learnmore{
+
+#learnmore {
     color: white;
     text-decoration: none;
+}
+
+#learnmore:hover {
+    text-decoration: underline;
+}
+
+/* ===========================
+   RESPONSIVE BREAKPOINTS
+   =========================== */
+
+@media (max-width: 480px) {
+    header {
+        height: 70px;
+    }
+
+    .headernetflix {
+        margin-left: 16px;
+    }
+
+    .content {
+        margin-top: 24px;
+        padding: 0 12px;
+    }
+
+    h1 {
+        font-size: 1.3rem;
+    }
+
+    input {
+        height: 48px;
+    }
+
+    button {
+        height: 48px;
+    }
+}
+
+@media (min-width: 769px) {
+    .content {
+        margin-top: 40px;
+    }
+
+    header {
+        height: 100px;
+    }
 }
